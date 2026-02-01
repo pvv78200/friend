@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Friend Request 💙</title>
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #89f7fe, #66a6ff);
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        #yesBtn {
+            background-color: #4CAF50;
+            color: white;
+            margin-right: 20px;
+        }
+
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>💙 Will you be my friend? 💙</h1>
+    <button id="yesBtn" onclick="yesClicked()">Yes</button>
+    <button id="noBtn">No</button>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", () => {
+        // current position
+        const rect = noBtn.getBoundingClientRect();
+
+        // move only a small distance
+        const moveX = (Math.random() > 0.5 ? 1 : -1) * 80;
+        const moveY = (Math.random() > 0.5 ? 1 : -1) * 40;
+
+        let newX = rect.left + moveX;
+        let newY = rect.top + moveY;
+
+        // keep inside screen
+        newX = Math.max(20, Math.min(window.innerWidth - noBtn.offsetWidth - 20, newX));
+        newY = Math.max(20, Math.min(window.innerHeight - noBtn.offsetHeight - 20, newY));
+
+        noBtn.style.left = newX + "px";
+        noBtn.style.top = newY + "px";
+    });
+
+    function yesClicked() {
+        document.body.innerHTML = `
+            <div style="
+                height:100vh;
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                background:linear-gradient(135deg,#ffecd2,#fcb69f);
+                font-family:Arial;
+                text-align:center;
+            ">
+                <h1>🎉 Yay! We are friends now 😄💙</h1>
+            </div>
+        `;
+    }
+</script>
+
+
+</body>
+</html>
